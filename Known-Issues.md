@@ -1,2 +1,2 @@
 # bingbots
-[bingbots](https://www.bing.com/toolbox/bingbot.json) are known to send `Host:` headers with the value of a server’s IP address. In this case, httpd either returns a 403 or (if on HTTP) redirects the request to SSL.
+[bingbots](https://www.bing.com/toolbox/bingbot.json) are known to send `Host:` headers with the value of a server’s IP address. In this case, httpd either returns a 403 or (if on HTTP) [redirects](https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=115522444) the request to SSL.
