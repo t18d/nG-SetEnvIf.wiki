@@ -1,2 +1,2 @@
 # bingbots
-[bingbots](https://www.bing.com/toolbox/bingbot.json) are known to regularly send Host headers with the value of a server’s IP address if they are privy to it, and are blocked whenever they do this. 
+[bingbots](https://www.bing.com/toolbox/bingbot.json) are known to send Host headers with the value of a server’s IP address, and are blocked when they do this. 
