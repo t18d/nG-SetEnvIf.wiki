@@ -1,2 +1,2 @@
 # bingbots
-[bingbots](https://www.bing.com/toolbox/bingbot.json) are known to send `Host:` headers with the value of a server’s IP address, and are blocked every time they do this.
+[bingbots](https://www.bing.com/toolbox/bingbot.json) are known to send `Host:` headers with the value of a server’s IP address. In this case, httpd either returns a 403 or (if on HTTP) redirects the request to SSL.
