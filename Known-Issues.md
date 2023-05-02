@@ -1,8 +1,8 @@
 # bingbots
-[bingbots](https://www.bing.com/toolbox/bingbot.json) are known to send `Host:` headers with the value of a server’s IP address. In this case, httpd either returns a [403](https://github.com/t18d/nG-SetEnvIf/blob/66b02779e30b3750e7d145b058a5d11fd005428e/8G-SetEnvIf#L156) or (if on HTTP) [redirects](https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=115522444) the request to SSL.  
+[bingbots](https://www.bing.com/toolbox/bingbot.json) are known to send `Host:` headers with the value of a server’s IP address. In this case, httpd either returns a [403](https://github.com/t18d/nG-SetEnvIf/blob/66b02779e30b3750e7d145b058a5d11fd005428e/8G-SetEnvIf#L156) or (if on HTTP) [redirects](https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=115522444) the request to HTTPS.  
 
 # Relationship with mod_alias
-When [virtual hosts](https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=115522444#RedirectSSL-Usingvirtualhosts(usingredirect)) are used to redirect to SSL, HTTP requests with a `Host:` header containing the server’s IP address or no `Host:` header will get redirected before they can be [blocked](https://github.com/t18d/nG-SetEnvIf/blob/66b02779e30b3750e7d145b058a5d11fd005428e/8G-SetEnvIf#L156). In such cases, one could set up an additional vhost:
+When [virtual hosts](https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=115522444#RedirectSSL-Usingvirtualhosts(usingredirect)) are used to redirect to HTTPS, HTTP requests with a `Host:` header containing the server’s IP address or no `Host:` header will get redirected before they can be [blocked](https://github.com/t18d/nG-SetEnvIf/blob/66b02779e30b3750e7d145b058a5d11fd005428e/8G-SetEnvIf#L156). In such cases, one could set up an additional vhost:
 
 ```ApacheConf
 # This can be placed before other vhosts    
