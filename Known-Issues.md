@@ -3,7 +3,7 @@
 
 # Conflicts with Wordpress plugins
 ## Autoptimize
-
+CSS/JS files produced by Autoptimize are named using hash digest. See [Conflicts with hash digest](https://github.com/t18d/nG-SetEnvIf/wiki/Known-Issues#conflicts-with-hash-digest).
 
 # Conflicts with hash digest
 Filenames containing hash digest may cause false positives. [Test](https://perishablepress.com/ng-firewall-logging/) with mod_rewrite and adjust any affected rules.
