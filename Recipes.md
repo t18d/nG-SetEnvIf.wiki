@@ -7,4 +7,4 @@ SetEnvIf Authorization .+ HTTP_AUTHORIZATION=$0
 FallbackResource /index.php
 ```
 
-2. Rules for access control can switch to using mod_setenvif or Cloudflare.
+2. Rules for access control can switch to using mod_setenvif or Cloudflare’s free-tier WAF.
