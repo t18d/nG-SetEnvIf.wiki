@@ -2,8 +2,8 @@
 [bingbots](https://www.bing.com/toolbox/bingbot.json) are known to send `Host:` headers with the value of a server’s IP address. In this case, httpd either returns a [403](https://github.com/t18d/nG-SetEnvIf/blob/66b02779e30b3750e7d145b058a5d11fd005428e/8G-SetEnvIf#L156) or (if on HTTP) [redirects](https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=115522444) the request to HTTPS.
 
 # Conflicts with Wordpress plugins
-## Autoptimize
-CSS/JS files produced by Autoptimize are named using hash digest. See [Conflicts with hash digest](https://github.com/t18d/nG-SetEnvIf/wiki/Known-Issues#conflicts-with-hash-digest).
+## Autoptimize/Asset CleanUp
+CSS/JS files produced by these plugins are named using hash digest. See [Conflicts with hash digest](https://github.com/t18d/nG-SetEnvIf/wiki/Known-Issues#conflicts-with-hash-digest).
 
 # Conflicts with hash digest
 Filenames containing hash digest may cause false positives. [Test](https://perishablepress.com/ng-firewall-logging/) with mod_rewrite and adjust any affected rules.
