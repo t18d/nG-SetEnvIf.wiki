@@ -24,4 +24,4 @@ When [virtual hosts](https://cwiki.apache.org/confluence/pages/viewpage.action?p
 ```
 
 # .user.ini
-Software scanning for vulnerabilities is known to get blocked when trying to access this file, which is a sign the firewall works as intended.
+Services that scan for vulnerabilities are known to get blocked when trying to access this file, which is a sign the firewall works as intended.
