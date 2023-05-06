@@ -12,4 +12,4 @@ FallbackResource /index.php
 
 # Wordpress-Specific Recipes
 ## Rate-limit 404s
-nG [deals in 403s](https://github.com/t18d/nG-SetEnvIf/blob/6f14cbf1353c7bf8fc9ea580490e0f3d997c056d/8G-SetEnvIf#L163). To fend off IP addresses generating excessive 404s, use Wordfence. For best performance, opt out of ‘extended protection’.
+nG [deals in 403s](https://github.com/t18d/nG-SetEnvIf/blob/6f14cbf1353c7bf8fc9ea580490e0f3d997c056d/8G-SetEnvIf#L163). To fend off excessive 404s, use Wordfence. For best performance, opt out of ‘extended protection’.
