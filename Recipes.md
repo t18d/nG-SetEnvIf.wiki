@@ -10,7 +10,7 @@ FallbackResource /index.php
 
 2. Rules for access control can switch to using mod_setenvif or Cloudflare’s free-tier WAF.
 
-# Wordpress-Specific Recipes
+# Wordpress-specific recipes
 ## Rate-limit 404s
 nG [deals in 403s](https://github.com/t18d/nG-SetEnvIf/blob/6f14cbf1353c7bf8fc9ea580490e0f3d997c056d/8G-SetEnvIf#L163). To fend off excessive 404s, use Wordfence. For best performance, opt out of ‘extended protection’.
 
