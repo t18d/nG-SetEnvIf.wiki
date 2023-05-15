@@ -13,3 +13,10 @@ FallbackResource /index.php
 # Wordpress-Specific Recipes
 ## Rate-limit 404s
 nG [deals in 403s](https://github.com/t18d/nG-SetEnvIf/blob/6f14cbf1353c7bf8fc9ea580490e0f3d997c056d/8G-SetEnvIf#L163). To fend off excessive 404s, use Wordfence. For best performance, opt out of ‘extended protection’.
+
+# Use Cloudflare
+Whether used primarily for [page caching](https://wordpress.org/support/topic/automatic-platform-optimization-for-wordpress/) or DDoS mitigation, Cloudflare can complement the functionality of nG-SetEnvIf.
+
+To stop requests circumventing CF proxy, configure httpd for Authenticated Origin Pulls. For best performance, choose the ECC version of private key for origin CA certificate, opt out of root certificate, and [set SSLUseStapling to off](https://community.cloudflare.com/t/ssl-stapling-ignored-error-issuer-certificate-not-found/372982/2). Then, comment out `Listen 80`.
+
+To add additional rules to nG-SetEnvIf, combine them into a Custom Rule for CF’s free-tier WAF. Doing so not only takes advantage of the non-backtracking algorithm of RE2 (as opposed to PCRE used in httpd), but streamlines maintenance when upgrading nG-SetEnvIf.
