@@ -8,7 +8,7 @@ CSS/JS files produced by these plugins are named using hash digest. See [Conflic
 # Conflicts with hash digest
 Filenames containing hash digest may cause false positives. [Test](https://perishablepress.com/ng-firewall-logging/) with mod_rewrite and adjust any affected rules.
 
-# Referer:
+# Foreign-language URLs
 Rules under \[HTTP REFERRER\] are known to block navigation when a site’s URLs do contain one of the outlawed expressions, particularly in a multilingual context. Libido, for example, is a common Latin word. Check all the URLs before deploying.
 
 # Relationship with mod_alias
