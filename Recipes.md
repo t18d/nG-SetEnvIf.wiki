@@ -17,8 +17,14 @@ nG [deals in 403s](https://github.com/t18d/nG-SetEnvIf/blob/6f14cbf1353c7bf8fc9e
 # Use Cloudflare
 Whether used primarily for [page caching](https://wordpress.org/support/topic/automatic-platform-optimization-for-wordpress/) or DDoS mitigation, Cloudflare can complement the functionality of nG-SetEnvIf.
 
+## Origin pulls
 To stop requests circumventing CF proxy, configure httpd for Authenticated Origin Pulls. For best performance, choose the ECC version of private key for origin CA certificate, opt out of root certificate, and [set SSLUseStapling to off](https://community.cloudflare.com/t/ssl-stapling-ignored-error-issuer-certificate-not-found/372982/2). Then, comment out `Listen 80`.
 
+## ECDSA vs RSA
 In case the primary edge certificate uses RSA, switch to ECDSA by setting certificate authority to lets_encrypt via [API call](https://community.cloudflare.com/t/expired-letsencrypt-root-certificate/311185/16).
 
+## WAF
 To add additional rules to nG-SetEnvIf, combine them into a Custom Rule for CF’s free-tier WAF. Doing so not only takes advantage of the non-[backtracking](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) algorithm of [RE2](https://blog.cloudflare.com/making-the-waf-40-faster/) (as opposed to [PCRE](https://swtch.com/~rsc/regexp/regexp1.html) used in httpd), but streamlines maintenance when upgrading nG-SetEnvIf.
+
+## URL normalisation
+Depending on your specific settings, [CF’s URL normalisation](https://developers.cloudflare.com/rules/normalization/settings/) can take over some of the functionality of nG-SetEnvIf.
