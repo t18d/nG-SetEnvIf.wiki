@@ -5,6 +5,13 @@ Googlebot and [bingbot](https://www.bing.com/toolbox/bingbot.json) are known to 
 ## Autoptimize/Asset CleanUp
 CSS/JS files produced by these plugins are named using hash digest. See [Conflicts with hash digest](https://github.com/t18d/nG-SetEnvIf/wiki/Known-Issues#conflicts-with-hash-digest).
 
+## WebP Express
+Prevents `webp-express/htaccess-capability-tests/pass-info-from-rewrite-to-script-through-env/test.php` from running.
+
+This wouldn’t matter if bulk conversion and Alter HTML are used to generate static pages.
+
+The redirect rules, if used, can also be set up manually in `httpd.conf` with `mod_alias`.
+
 # Conflicts with hash digest
 Filenames containing hash digest may cause false positives. [Test](https://perishablepress.com/ng-firewall-logging/) with mod_rewrite and adjust any affected rules.
 
