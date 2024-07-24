@@ -17,6 +17,18 @@ nG [deals in 403s](https://github.com/t18d/nG-SetEnvIf/blob/6f14cbf1353c7bf8fc9e
 ## Use Cloudflare
 Whether used primarily for [page caching](https://wordpress.org/support/topic/automatic-platform-optimization-for-wordpress/) or DDoS mitigation, Cloudflare can complement the functionality of nG-SetEnvIf.
 
+### Cipher suites
+An adaptation of CF’s [Match on origin](https://developers.cloudflare.com/ssl/reference/cipher-suites/matching-on-origin/) recipe:
+
+```ApacheConf
+SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1
+SSLProxyProtocol all -SSLv3 -TLSv1 -TLSv1.1
+SSLOpenSSLConfCmd Curves x25519:P-256:P-384
+SSLCipherSuite ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-CHACHA20-POLY1305:ECDHE+AES128:RSA+AES128:ECDHE+AES256:RSA+AES256:ECDHE+3DES:RSA+3DES
+SSLProxyCipherSuite ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-CHACHA20-POLY1305:ECDHE+AES128:RSA+AES128:ECDHE+AES256:RSA+AES256:ECDHE+3DES:RSA+3DES
+SSLHonorCipherOrder on
+```
+
 ### Origin pulls
 To stop requests circumventing CF proxy, configure httpd for Authenticated Origin Pulls. For best performance, choose the ECC version of private key for origin CA certificate, opt out of root certificate, and [set SSLUseStapling to off](https://community.cloudflare.com/t/ssl-stapling-ignored-error-issuer-certificate-not-found/372982/2). Then, comment out `Listen 80`.
 
