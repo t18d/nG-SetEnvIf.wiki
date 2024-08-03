@@ -10,6 +10,9 @@ FallbackResource /index.php
 
 2. Rules for access control can switch to using `mod_setenvif` or Cloudflare’s free-tier WAF.
 
+## AI crawlers
+Start with [ai.robots.txt](https://github.com/ai-robots-txt/ai.robots.txt). If a bot ignores `robots.txt`, move it to nG-SetEnvIf under `[USER AGENT]`.
+
 ## Spam emails
 The best defence against spammers is [JS obfuscation](https://spencermortensen.com/articles/email-obfuscation/#text-xor), which also offers better UX than contact form.
 
