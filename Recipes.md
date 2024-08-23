@@ -21,7 +21,7 @@ FallbackResource /index.php
 nG [deals in 403s](https://github.com/t18d/nG-SetEnvIf/blob/6f14cbf1353c7bf8fc9ea580490e0f3d997c056d/8G-SetEnvIf#L163). To fend off excessive 404s, use Wordfence. For best performance, opt out of ‘extended protection’.
 
 ## Cloudflare
-Whether used primarily for [page caching](https://wordpress.org/support/topic/automatic-platform-optimization-for-wordpress/) or DDoS mitigation, Cloudflare can complement the functionality of nG-SetEnvIf.
+Whether used primarily for [page caching](https://gist.github.com/isaumya/af10e4855ac83156cc210b7148135fa2) or DDoS mitigation, Cloudflare can complement the functionality of nG-SetEnvIf.
 
 ### Cipher suites
 An adaptation of CF’s [Match on origin](https://developers.cloudflare.com/ssl/reference/cipher-suites/matching-on-origin/) recipe:
