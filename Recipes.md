@@ -1,3 +1,6 @@
+## URL normalisation 
+Since 8.3.3, nG-SetEnvIf no longer checks percent-encoded versions of RFC 3986‘s unreserved characters when doing so can lead to excessive backtracking. A reverse proxy that implements URL normalisation (_eg_ [Cloudflare](https://developers.cloudflare.com/rules/normalization/how-it-works/#rfc-3986-normalization)) is able to mitigate this particular risk much more thoroughly.
+
 ## AI crawlers
 Start with [ai.robots.txt](https://github.com/ai-robots-txt/ai.robots.txt). If a bot ignores `robots.txt`, move it to nG-SetEnvIf under `[USER AGENT]`.
 
@@ -44,5 +47,5 @@ In case the primary edge certificate uses RSA, switch to ECDSA by setting certif
 ### WAF
 To add additional rules to nG-SetEnvIf, combine them into a Custom Rule for CF’s free-tier WAF. Doing so not only takes advantage of the non-[backtracking](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) algorithm of [RE2](https://blog.cloudflare.com/making-the-waf-40-faster/) (as opposed to [PCRE](https://swtch.com/~rsc/regexp/regexp1.html) used in httpd), but streamlines maintenance when upgrading nG-SetEnvIf.
 
-### URL normalisation
-Depending on your specific settings, [CF’s URL normalisation](https://developers.cloudflare.com/rules/normalization/settings/) can take over some of the functionality of nG-SetEnvIf.
+### Extra normalisation
+Cloudflare performs [extra URL normalisation](https://developers.cloudflare.com/rules/normalization/how-it-works/#cloudflare-normalization) that takes place before httpd's [MergeSlashes](https://httpd.apache.org/docs/2.4/mod/core.html#mergeslashes).
