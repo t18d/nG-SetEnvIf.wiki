@@ -1,3 +1,25 @@
+## Post-quantum KEM
+```bash
+# Requires ninja and doxygen
+mkdir ~/oqs/ && cd ~/oqs/
+git clone --depth=1 https://github.com/open-quantum-safe/liboqs.git
+cd liboqs
+mkdir build && cd build
+cmake -GNinja .. -DCMAKE_INSTALL_PREFIX=./oqs 
+ninja
+ninja install
+
+git clone --depth=1 https://github.com/open-quantum-safe/oqs-provider/
+export liboqs_DIR=~/oqs/liboqs/build/oqs/
+cmake -S . -B _build && cmake --build _build && ctest --test-dir _build && cmake --install _build
+```
+
+and activate [oqs-provider](https://github.com/open-quantum-safe/oqs-provider/blob/main/USAGE.md#configuration-file) and [KEM](https://github.com/open-quantum-safe/oqs-provider/blob/main/USAGE.md#configuration-parameter). Finally,
+
+```ApacheConf
+SSLOpenSSLConfCmd Curves x25519_kyber768:x25519:P-256:P-384
+```
+
 ## URL normalisation 
 Since 8.3.3, nG-SetEnvIf no longer checks percent-encoded versions of RFC 3986‘s unreserved characters when doing so can lead to excessive backtracking. A reverse proxy that implements URL normalisation (_eg_ [Cloudflare](https://developers.cloudflare.com/rules/normalization/how-it-works/#rfc-3986-normalization)) is able to mitigate this particular risk much more thoroughly.
 
@@ -32,7 +54,7 @@ An adaptation of CF’s [Match on origin](https://developers.cloudflare.com/ssl/
 ```ApacheConf
 SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1
 SSLProxyProtocol all -SSLv3 -TLSv1 -TLSv1.1
-SSLOpenSSLConfCmd Curves x25519:P-256:P-384
+SSLOpenSSLConfCmd Curves x25519_kyber768:x25519:P-256:P-384
 SSLCipherSuite ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-CHACHA20-POLY1305:ECDHE+AES128:RSA+AES128:ECDHE+AES256:RSA+AES256:ECDHE+3DES:RSA+3DES
 SSLProxyCipherSuite ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-CHACHA20-POLY1305:ECDHE+AES128:RSA+AES128:ECDHE+AES256:RSA+AES256:ECDHE+3DES:RSA+3DES
 SSLHonorCipherOrder on
