@@ -1,6 +1,6 @@
 ## Post-quantum KEM
 ```bash
-# Requires ninja and doxygen
+# Requires ninja_build and cmake
 mkdir ~/oqs/ && cd ~/oqs/
 git clone --depth=1 https://github.com/open-quantum-safe/liboqs.git
 cd liboqs
