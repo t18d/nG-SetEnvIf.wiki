@@ -10,6 +10,7 @@ ninja
 ninja install
 
 git clone --depth=1 https://github.com/open-quantum-safe/oqs-provider/
+cd oqs-provider
 export liboqs_DIR=~/oqs/liboqs/build/oqs/
 cmake -S . -B _build && cmake --build _build && ctest --test-dir _build && cmake --install _build
 ```
