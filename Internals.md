@@ -30,3 +30,8 @@ A major difference between `mod_setenvif` and `mod_rewrite` lies in how they dea
     }
 ```
 To counter this effect, nG-SetEnvIf uses more backslashes than upstream.
+
+## `Host` header
+An addition to upstream is the rule blocking blank or IP-based `Host` request headers.
+
+See further [The importance of name-based virtual hosts](https://utcc.utoronto.ca/~cks/space/blog/web/NameBasedVirtualHostsImportance).
