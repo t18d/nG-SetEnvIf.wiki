@@ -73,4 +73,4 @@ In case the primary edge certificate uses the slower RSA, switch to ECDSA by set
 The best way to extend nG-SetEnvIf is to set up a Custom Rule in CF’s free-tier WAF. Doing so not only allows you to take advantage of the non-[backtracking](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) algorithm of [RE2](https://blog.cloudflare.com/making-the-waf-40-faster/) (as opposed to [PCRE](https://swtch.com/~rsc/regexp/regexp1.html)), but also means you don’t have to keep track of your customisations every time you upgrade nG-SetEnvIf.
 
 ### Extra normalisation
-Cloudflare performs [extra URL normalisation](https://developers.cloudflare.com/rules/normalization/how-it-works/#cloudflare-normalization) that takes place before httpd's [MergeSlashes](https://httpd.apache.org/docs/2.4/mod/core.html#mergeslashes).
+Note that Cloudflare performs [extra URL normalisation](https://developers.cloudflare.com/rules/normalization/how-it-works/#cloudflare-normalization).
