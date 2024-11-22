@@ -1,5 +1,7 @@
 ## Post-quantum KEM
+
 ```bash
+
 # Requires ninja_build and cmake
 mkdir ~/oqs/ && cd ~/oqs/
 git clone --depth=1 https://github.com/open-quantum-safe/liboqs.git
@@ -13,13 +15,16 @@ git clone --depth=1 https://github.com/open-quantum-safe/oqs-provider/
 cd oqs-provider
 export liboqs_DIR=~/oqs/liboqs/build/oqs/
 cmake -S . -B _build && cmake --build _build && ctest --test-dir _build && cmake --install _build
+
 ```
 
 and activate [oqs-provider](https://github.com/open-quantum-safe/oqs-provider/blob/main/USAGE.md#configuration-file) and [KEM](https://github.com/open-quantum-safe/oqs-provider/blob/main/USAGE.md#configuration-parameter). Finally,
 
 ```ApacheConf
+
 # Mutatis mutandis for nginx
 SSLOpenSSLConfCmd Curves x25519_kyber768:x25519:P-256:P-384
+
 ```
 
 ## URL normalisation 
@@ -27,6 +32,26 @@ Since 8.3.3, nG-SetEnvIf no longer checks percent-encoded versions of RFC 3986�
 
 ## AI crawlers
 Start with [ai.robots.txt](https://github.com/ai-robots-txt/ai.robots.txt). If a bot ignores `robots.txt`, move it to nG-SetEnvIf under `map $http_user_agent` or `[USER AGENT]` (but see [Cloudflare](#waf)).
+
+If a bot pollutes your logs with repeated requests despite being blocked, they can be silenced using the following method:
+
+```Nginx
+
+# nginx
+if ($http_user_agent ~ facebook) {
+    access_log off;
+    return 444;
+}
+
+```
+
+```ApacheConf
+
+# Apache
+SetEnvIf User-Agent facebook dontlog
+CustomLog "logs/access_log" common env=!dontlog
+
+```
 
 ## Spam emails
 The most effective defence against spammers is [JS obfuscation](https://spencermortensen.com/articles/email-obfuscation/#text-xor), which also offers better UX than contact form.
@@ -36,9 +61,12 @@ The most effective defence against spammers is [JS obfuscation](https://spencerm
 Having ported the firewall to `mod_setenvif`, it is possible to also dispense with any remaining rewrite rules. Follow these steps:
 
 1. Using `mod_rewrite` for [permalink settings](https://glennmessersmith.com/pages/wphtaccess.html) is a [relic](https://httpd.apache.org/docs/2.4/mod/mod_dir.html#fallbackresource) from httpd 2.2. The same effect can now be achieved with `mod_dir`:
+
 ```ApacheConf
+
 SetEnvIf Authorization .+ HTTP_AUTHORIZATION=$0
 FallbackResource /index.php
+
 ```
 
 2. Rules for access control can switch to using `mod_setenvif` or Cloudflare’s free-tier WAF.
@@ -55,12 +83,14 @@ Whether used primarily for [page caching](https://gist.github.com/isaumya/af10e4
 An adaptation of CF’s [snippet for nginx](https://developers.cloudflare.com/ssl/reference/cipher-suites/matching-on-origin/):
 
 ```ApacheConf
+
 SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1
 SSLProxyProtocol all -SSLv3 -TLSv1 -TLSv1.1
 SSLOpenSSLConfCmd Curves x25519_kyber768:x25519:P-256:P-384
 SSLCipherSuite ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-CHACHA20-POLY1305:ECDHE+AES128:RSA+AES128:ECDHE+AES256:RSA+AES256:ECDHE+3DES:RSA+3DES
 SSLProxyCipherSuite ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-CHACHA20-POLY1305:ECDHE+AES128:RSA+AES128:ECDHE+AES256:RSA+AES256:ECDHE+3DES:RSA+3DES
 SSLHonorCipherOrder on
+
 ```
 
 ### Origin pulls
