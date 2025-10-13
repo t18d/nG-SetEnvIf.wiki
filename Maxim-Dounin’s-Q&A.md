@@ -1,31 +1,33 @@
+Maxim Dounin’s replies on the old nginx forum are often the de-facto documentation on things not covered in the official docs.
+
+https://web.archive.org/web/20240907115902/https://forum.nginx.org/read.php?2,217034,217036#msg-217036
+
 > an upstream response is buffered to a temporary file
 
-https://forum.nginx.org/read.php?2,217034,217036#msg-217036
+https://web.archive.org/web/20240907110310/https://forum.nginx.org/read.php?2,293558,293563#msg-293563
 
 > a buffering primer
 
-https://forum.nginx.org/read.php?2,293558,293563#msg-293563
+https://web.archive.org/web/20240908203832/https://forum.nginx.org/read.php?2,2746,2842
 
-> seveal big vs many small buffers?
+> several big vs many small buffers?
 
-https://forum.nginx.org/read.php?2,2746,2842
+https://web.archive.org/web/20241211195528/https://forum.nginx.org/read.php?2,236601,236850#msg-236850
 
 > buffering big files
 
-https://forum.nginx.org/read.php?2,236601,236850#msg-236850
+https://web.archive.org/web/20240908213025/https://forum.nginx.org/read.php?2,223795,223831#msg-223831
 
 > `proxy_buffering off;`?
 
-https://forum.nginx.org/read.php?2,223795,223831#msg-223831
+https://web.archive.org/web/20240907134115/https://forum.nginx.org/read.php?2,256639,256647
 
 > $request_uri in proxy_pass
 
-https://forum.nginx.org/read.php?2,256639,256647
+https://web.archive.org/web/20240908025213/https://forum.nginx.org/read.php?2,242840,242844#msg-242844
 
 > $request_body == "" when $content_length > $client_body_buffer_size?
 
-https://forum.nginx.org/read.php?2,242840,242844#msg-242844
+https://web.archive.org/web/20240908025132/https://forum.nginx.org/read.php?2,214693,214694 (Igor Sysoev)
 
 > `map` testing order?
-
-https://forum.nginx.org/read.php?2,214693,214694 (Igor Sysoev)
