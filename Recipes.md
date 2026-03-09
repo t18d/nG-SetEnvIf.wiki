@@ -89,21 +89,34 @@ An adaptation of CF’s [snippet for nginx](https://developers.cloudflare.com/ss
 
 SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1
 SSLProxyProtocol all -SSLv3 -TLSv1 -TLSv1.1
-SSLOpenSSLConfCmd Curves x25519_kyber768:x25519:P-256:P-384
+SSLOpenSSLConfCmd Curves X25519MLKEM768:x25519:P-256:P-384
 SSLCipherSuite ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-CHACHA20-POLY1305:ECDHE+AES128:RSA+AES128:ECDHE+AES256:RSA+AES256:ECDHE+3DES:RSA+3DES
 SSLProxyCipherSuite ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-CHACHA20-POLY1305:ECDHE+AES128:RSA+AES128:ECDHE+AES256:RSA+AES256:ECDHE+3DES:RSA+3DES
 SSLHonorCipherOrder on
 
 ```
 
-### Origin pulls
-To stop requests circumventing CF proxy, configure httpd for Authenticated Origin Pulls. For best performance, choose the ECC version of private key for origin CA certificate, opt out of root certificate, and [set SSLUseStapling to off](https://community.cloudflare.com/t/ssl-stapling-ignored-error-issuer-certificate-not-found/372982/2). Then, stop listening on port 80.
+### Authenticated origin pulls
+CF’s authenticated origin pulls are a form of mutual TLS. A similar effect can be easily achieved with a [catch-all server](https://nginx.org/en/docs/http/server_names.html#:~:text=catch%2Dall%20server) to save the extra trip during handshake:
+
+```Nginx
+
+# nginx
+server {
+    listen      443 ssl default_server;
+    listen [::]:443 ssl default_server;
+    server_name  _;
+    …
+    return       444;
+}
+
+```
 
 ### ECDSA vs RSA
 In case the primary edge certificate uses the slower RSA, switch to ECDSA by setting certificate authority to `lets_encrypt` via [API call](https://community.cloudflare.com/t/expired-letsencrypt-root-certificate/311185/16).
 
 ### WAF
-The best way to extend nG-SetEnvIf is to set up a Custom Rule in CF’s free-tier WAF. Doing so not only allows you to take advantage of the non-[backtracking](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) algorithm of [RE2](https://blog.cloudflare.com/making-the-waf-40-faster/) (as opposed to [PCRE](https://swtch.com/~rsc/regexp/regexp1.html)), but also means you don’t have to keep track of your customisations every time you upgrade nG-SetEnvIf.
+The best way to extend nG-SetEnvIf is to set up a Custom Rule in CF’s free-tier WAF. Doing so not only allows you to take advantage of the non-[backtracking](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) algorithm of [RE2](https://blog.cloudflare.com/making-the-waf-40-faster/) (as opposed to [PCRE](https://swtch.com/~rsc/regexp/regexp1.html)), but also means you don’t have to keep track of your patch every time you upgrade nG-SetEnvIf.
 
 ### Extra normalisation
 Note that Cloudflare performs [extra URL normalisation](https://developers.cloudflare.com/rules/normalization/how-it-works/#cloudflare-normalization).
