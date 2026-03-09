@@ -35,8 +35,3 @@ To counter this effect, nG-SetEnvIf uses more backslashes than upstream.
 Each rule has been run through [RegexStaticAnalysis](https://github.com/NicolaasWeideman/RegexStaticAnalysis) and v5.1.0 of [ReDoS Detector](https://github.com/tjenkinson/redos-detector) and, where necessary, refactored to avoid catastrophic backtracking.
 
 See further [SoK: A Literature and Engineering Review of Regular Expression Denial of Service](https://arxiv.org/abs/2406.11618).
-
-## `Host` header
-An addition to upstream is the rule blocking blank or IP-based `Host` request headers.
-
-See further [The importance of name-based virtual hosts](https://utcc.utoronto.ca/~cks/space/blog/web/NameBasedVirtualHostsImportance).
