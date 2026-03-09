@@ -75,9 +75,10 @@ FallbackResource /index.php
 2. Rules for access control can switch to using `mod_setenvif` or Cloudflare’s free-tier WAF.
 
 ### Rate-limit 404s
-The best way to stem excessive 404s is to use Wordfence. For best performance, opt out of ‘extended protection’.
+The best way to stem excessive 404s is to use Wordfence.
 
-nginx’s ngx_http_limit_req_module provides similar, but more rudimentary, capabilities.
+> [!NOTE]
+> nginx’s ngx_http_limit_req_module provides similar, but more rudimentary, capabilities.
 
 ## Cloudflare
 Whether used primarily for [page caching](https://gist.github.com/isaumya/af10e4855ac83156cc210b7148135fa2) or DDoS mitigation, Cloudflare can complement the functionality of nG-SetEnvIf.
@@ -96,6 +97,17 @@ SSLHonorCipherOrder on
 
 ```
 
+### ECDSA vs RSA
+In case the primary edge certificate uses the slower RSA, switch to ECDSA by setting certificate authority to `lets_encrypt` via [API call](https://community.cloudflare.com/t/expired-letsencrypt-root-certificate/311185/16).
+
+### Origin CA certificate
+CF’s [origin CA certificate](https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/) is a ‘domain-specific’ certificate for the origin that offers [better performance and reduced bandwidth consumption](https://blog.cloudflare.com/cloudflare-ca-encryption-origin/#5-optimized-certificates-increase-performance-and-reduce-origin-bandwidth-consumption). It’s a good move once you’ve determined your origin server will always sit behind edge servers.
+
+Pick the ECC version [as above](#ecdsa-vs-rsa).
+
+> [!TIP]
+> Your other servers/virtual hosts that aren’t proxied by CF still require certificates issued by a public CA and full-chain PEM files. You can automate the renewal of these with certbot.
+
 ### Authenticated origin pulls
 CF’s authenticated origin pulls are a form of mutual TLS. A similar effect can be easily achieved with a [catch-all server](https://nginx.org/en/docs/http/server_names.html#:~:text=catch%2Dall%20server) to save the extra trip during handshake:
 
@@ -111,9 +123,6 @@ server {
 }
 
 ```
-
-### ECDSA vs RSA
-In case the primary edge certificate uses the slower RSA, switch to ECDSA by setting certificate authority to `lets_encrypt` via [API call](https://community.cloudflare.com/t/expired-letsencrypt-root-certificate/311185/16).
 
 ### WAF
 The best way to extend nG-SetEnvIf is to set up a Custom Rule in CF’s free-tier WAF. Doing so not only allows you to take advantage of the non-[backtracking](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) algorithm of [RE2](https://blog.cloudflare.com/making-the-waf-40-faster/) (as opposed to [PCRE](https://swtch.com/~rsc/regexp/regexp1.html)), but also means you don’t have to keep track of your patch every time you upgrade nG-SetEnvIf.
