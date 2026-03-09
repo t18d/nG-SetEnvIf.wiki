@@ -103,7 +103,7 @@ In case the primary edge certificate uses the slower RSA, switch to ECDSA by set
 ### Origin CA certificate
 CF’s [origin CA certificate](https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/) is a ‘domain-specific’ certificate for the origin that offers [better performance and reduced bandwidth consumption](https://blog.cloudflare.com/cloudflare-ca-encryption-origin/#5-optimized-certificates-increase-performance-and-reduce-origin-bandwidth-consumption). It’s a good move once you’ve determined your origin server will always sit behind edge servers.
 
-Pick the ECC version [as above](#ecdsa-vs-rsa).
+Pick the ECC version for the same reason [as above](#ecdsa-vs-rsa).
 
 > [!TIP]
 > Your other servers/virtual hosts that aren’t proxied by CF still require certificates issued by a public CA and full-chain PEM files. You can automate the renewal of these with certbot.
