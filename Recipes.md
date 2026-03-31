@@ -30,6 +30,27 @@ For nginx, see Cloudflare’s [PQC support](https://developers.cloudflare.com/ss
 
 See also djb’s application-independent [PQConnect](https://www.pqconnect.net/).
 
+## PGO
+### PHP
+
+[Template](https://bugs.php.net/bug.php?id=73111)
+
+```sh
+
+make prof-gen
+sapi/cgi/php-cgi -T 100 /path/to/index.php 'pagename=path/to/page' >/dev/null
+make prof-clean
+make prof-use && make install
+
+```
+
+### MySQL
+
+[MTR training build](https://amperecomputing.com/tuning-guides/mysql-tuning-guide)
+
+> [!NOTE]
+> The upstream binary release for MySQL 9.7.0 is now built using PGO.
+
 ## URL normalisation 
 Since 8.3.3, nG-SetEnvIf no longer checks percent-encoded versions of RFC 3986‘s unreserved characters when doing so can lead to excessive backtracking. A reverse proxy that implements URL normalisation (_eg_ [Cloudflare](https://developers.cloudflare.com/rules/normalization/how-it-works/#rfc-3986-normalization)) is able to mitigate this particular risk much more thoroughly.
 
