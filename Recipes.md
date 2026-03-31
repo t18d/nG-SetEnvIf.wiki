@@ -38,7 +38,7 @@ See also djb’s application-independent [PQConnect](https://www.pqconnect.net/)
 ```sh
 
 make prof-gen
-sapi/cgi/php-cgi -T 100 /path/to/index.php 'pagename=path/to/page' >/dev/null
+sapi/cgi/php-cgi -T 100 /path/to/index.php 'pagename=uri/path/to/page' >/dev/null
 make prof-clean
 make prof-use && make install
 
