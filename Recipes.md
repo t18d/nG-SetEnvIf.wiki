@@ -101,6 +101,17 @@ The best way to stem excessive 404s is to use Wordfence.
 > [!NOTE]
 > nginx’s ngx_http_limit_req_module provides similar, but more rudimentary, capabilities.
 
+## SELinux
+
+[A Practical Guide](https://blog.hofstede.it/selinux-a-practical-guide-for-fedora-and-rhel/)
+
+[NGINX SELinux Reference](https://www.getpagespeed.com/server-setup/nginx/nginx-selinux-configuration)
+
+[How to Secure a WordPress Installation](https://oneuptime.com/blog/post/2026-03-04-secure-wordpress-selinux-rhel/view)
+
+> [!TIP]
+> If you’ve compiled your own server or PHP under a prefix (_eg_ for [PGO](#PGO)), use [Fedora’s policy](https://github.com/fedora-selinux/selinux-policy/blob/rawhide/policy/modules/contrib/apache.fc) as a model to craft your own rules for process/file types.
+
 ## Cloudflare
 Whether used primarily for [page caching](https://gist.github.com/isaumya/af10e4855ac83156cc210b7148135fa2) or DDoS mitigation, Cloudflare can complement the functionality of nG-SetEnvIf.
 
