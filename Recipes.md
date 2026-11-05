@@ -49,7 +49,7 @@ make prof-use && make install
 [MTR training build](https://amperecomputing.com/tuning-guides/mysql-tuning-guide)
 
 > [!NOTE]
-> The upstream binary release for MySQL 9.7.0 is now built using PGO.
+> The upstream binary release is built with PGO since v9.7.0.
 
 ## URL normalisation 
 Since 8.3.3, nG-SetEnvIf no longer checks percent-encoded versions of RFC 3986‘s unreserved characters when doing so can lead to excessive backtracking. A reverse proxy that implements URL normalisation (_eg_ [Cloudflare](https://developers.cloudflare.com/rules/normalization/how-it-works/#rfc-3986-normalization)) is able to mitigate this particular risk much more thoroughly.
