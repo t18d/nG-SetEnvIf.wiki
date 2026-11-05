@@ -1,5 +1,13 @@
 Maxim Dounin’s replies on the old nginx forum are often the de-facto documentation on things not covered in the official docs.
 
+https://mailman.nginx.org/pipermail/nginx-devel/2022-September/NSHDCLL2TY3Q536CO5MAKXSC3HCIMUNF.html
+
+> kTLS vs HTTP/2
+
+https://mailman.nginx.org/pipermail/nginx-devel/2011-November/001438.html
+
+> preconditions for `keepalive`
+
 https://web.archive.org/web/20240907115902/https://forum.nginx.org/read.php?2,217034,217036#msg-217036
 
 > an upstream response is buffered to a temporary file
