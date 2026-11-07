@@ -2,11 +2,15 @@ Maxim Dounin’s replies on the old nginx forum are often the de-facto documenta
 
 https://mailman.nginx.org/pipermail/nginx-devel/2022-September/NSHDCLL2TY3Q536CO5MAKXSC3HCIMUNF.html
 
-> kTLS vs HTTP/2
+> kTLS _vs_ HTTP/2
 
 https://mailman.nginx.org/pipermail/nginx-devel/2011-November/001438.html
 
 > preconditions for `keepalive`
+
+https://mailman.nginx.org/pipermail/nginx/2014-February/042255.html
+
+> where `fastcgi_index` doesn't make sense
 
 https://web.archive.org/web/20240907115902/https://forum.nginx.org/read.php?2,217034,217036#msg-217036
 
@@ -18,7 +22,7 @@ https://web.archive.org/web/20240907110310/https://forum.nginx.org/read.php?2,29
 
 https://web.archive.org/web/20240908203832/https://forum.nginx.org/read.php?2,2746,2842
 
-> several big vs many small buffers?
+> several big _vs_ many small buffers
 
 https://web.archive.org/web/20241211195528/https://forum.nginx.org/read.php?2,236601,236850#msg-236850
 
@@ -26,16 +30,16 @@ https://web.archive.org/web/20241211195528/https://forum.nginx.org/read.php?2,23
 
 https://web.archive.org/web/20240908213025/https://forum.nginx.org/read.php?2,223795,223831#msg-223831
 
-> `proxy_buffering off;`?
+> `proxy_buffering off;`
 
 https://web.archive.org/web/20240907134115/https://forum.nginx.org/read.php?2,256639,256647
 
-> $request_uri in proxy_pass
+> `$request_uri` in `proxy_pass`
 
 https://web.archive.org/web/20240908025213/https://forum.nginx.org/read.php?2,242840,242844#msg-242844
 
-> $request_body == "" when $content_length > $client_body_buffer_size?
+> `$request_body == ""` when `$content_length` > `$client_body_buffer_size`
 
-https://web.archive.org/web/20240908025132/https://forum.nginx.org/read.php?2,214693,214694 (Igor Sysoev)
+https://web.archive.org/web/20240908025132/https://forum.nginx.org/read.php?2,214693,214694 (Sysoev)
 
-> `map` testing order?
+> `map` testing order
