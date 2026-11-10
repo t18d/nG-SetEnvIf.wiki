@@ -10,7 +10,7 @@ https://mailman.nginx.org/pipermail/nginx-devel/2011-November/001438.html
 
 https://trac.nginx.org/nginx/ticket/1467
 
-> matching procedure of nested `location`s
+> matching procedure for nested `location`s
 
 https://mailman.nginx.org/pipermail/nginx/2014-February/042255.html
 
