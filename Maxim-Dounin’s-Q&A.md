@@ -8,6 +8,10 @@ https://mailman.nginx.org/pipermail/nginx-devel/2011-November/001438.html
 
 > preconditions for `keepalive`
 
+https://trac.nginx.org/nginx/ticket/1467
+
+> matching procedure of nested locations
+
 https://mailman.nginx.org/pipermail/nginx/2014-February/042255.html
 
 > where `fastcgi_index` doesn't make sense
