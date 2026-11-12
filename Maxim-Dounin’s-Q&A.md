@@ -12,6 +12,14 @@ https://trac.nginx.org/nginx/ticket/1467
 
 > matching procedure for nested `location`s
 
+https://mailman.nginx.org/pipermail/nginx-devel/2022-August/LSLFXHDG54LR37SKPKRYOLGEF2RWIKLU.html
+
+> rewrite_module directives in nested `location`s
+
+https://stackoverflow.com/questions/35698635/nginx-file-not-found-inside-directory-though-file-exists-on-root-direct#comment59092258_35706281
+
+> `try_files` meaningless in empty `location`
+
 https://mailman.nginx.org/pipermail/nginx/2014-February/042255.html
 
 > where `fastcgi_index` doesn't make sense
